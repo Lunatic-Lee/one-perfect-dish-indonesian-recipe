@@ -20,12 +20,16 @@ Serve hot, topped with bawang goreng, cucumber and a fried egg. Sweet, smoky, sa
 
 
 def main():
+    assert 1 <= len(RECIPE) <= 1000, "entry must be 1-1000 characters"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(RECIPE)
     # Only chmod the file this program wrote, never the /output directory.
     os.chmod(path, 0o644)
+    # Read back and verify the written file matches the recipe exactly.
+    with open(path, encoding="utf-8") as f:
+        assert f.read() == RECIPE, "entry.txt does not match the recipe"
 
 
 if __name__ == "__main__":
